@@ -1,4 +1,4 @@
-baseURL = 'https://awktatter.github.io/'
+baseURL = 'https://awktatter.github.io/creativ/'
 title = "Srinidhi's bleg"
 theme = 'hugo-theme-yue'
 languageCode = "en"
@@ -13,10 +13,10 @@ enableGitInfo = true
 [menu]
   [[menu.main]]
     name = "Home"
-    url = "/"
+    pageRef = "/"
     weight = 1
 
   [[menu.main]]
     name = "Brewed"
-    url = "/brewed/"
+    pageRef = "brewed"
     weight = 2

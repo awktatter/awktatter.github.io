@@ -7,7 +7,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'content/brewing/**'
+      - 'creativ/content/brewing/**'
 
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
@@ -54,18 +54,37 @@ jobs:
         run: "[[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true"
       - name: Install Theme
         run: |
-          mkdir -p themes/hugo-theme-yue
-          git clone https://github.com/CyrusYip/hugo-theme-yue.git themes/hugo-theme-yue
-      - name: Build with Hugo
+          mkdir -p creativ/themes/hugo-theme-yue
+          git clone https://github.com/CyrusYip/hugo-theme-yue.git creativ/themes/hugo-theme-yue
+      - name: Install Tech Theme
+        run: git clone --depth 1 https://github.com/adityatelange/hugo-PaperMod.git tech/themes/PaperMod
+      - name: Build landing page (/)
+        run: |
+          mkdir -p public
+          cp landing/index.html public/index.html
+      - name: Build personal blog (/creativ/)
         env:
           # For maximum backward compatibility with Hugo modules
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
         run: |
           hugo \
+            --source creativ \
             --gc \
             --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+            --baseURL "${{ steps.pages.outputs.base_url }}/creativ/" \
+            --destination ../public/creativ
+      - name: Build tech blog (/tech/)
+        env:
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+        run: |
+          hugo \
+            --source tech \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/tech/" \
+            --destination ../public/tech
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

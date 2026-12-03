@@ -7,10 +7,12 @@ This GitHub website was setup and configured using Gemini 3 Pro.
 
 
 ## Project Structure
-- `_brewed/`: Published articles.
-- `_brewing/`: Draft articles.
-- `index.md`: Homepage.
-- `_config.yml`: Site configuration.
+- `landing/`: Static "About Me" page served at `/`.
+- `creativ/`: Personal blog (Hugo site) served at `/creativ/`.
+  - `creativ/content/brewed/`: Published articles.
+  - `creativ/content/brewing/`: Draft articles.
+  - `creativ/hugo.toml`: Site configuration.
+- `tech/`: Technical blog (Hugo site, PaperMod) served at `/tech/`.
 
 Always keep GEMINI.md from being published on the site.
 

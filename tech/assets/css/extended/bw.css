@@ -1,0 +1,54 @@
+:root {
+  --theme: #fff;
+  --entry: #fff;
+  --primary: #000;
+  --secondary: #444;
+  --tertiary: #ddd;
+  --content: #000;
+  --code-block-bg: #f5f5f5;
+  --code-bg: #f5f5f5;
+  --border: #000;
+}
+
+a,
+.post-content a {
+  color: #000;
+  text-decoration: underline;
+  box-shadow: none;
+}
+
+.post-content a:hover {
+  background: #000;
+  color: #fff;
+}
+
+.post-entry,
+.first-entry .entry-content {
+  border: 1px solid #000;
+}
+
+.post-content pre,
+.post-content code {
+  border: 1px solid #ddd;
+}
+
+/* B/W syntax highlighting */
+.chroma *,
+.chroma .line * {
+  color: #000 !important;
+  background: transparent !important;
+}
+
+.chroma .c,
+.chroma .c1,
+.chroma .cm {
+  color: #555 !important;
+  font-style: italic;
+}
+
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .nf {
+  font-weight: bold;
+}
